@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tandem brings two teams, their agents, and their work into one shared space.">
+  <title>Tandem — Two teams. Their agents. One shared space.</title>
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body class="landing-body">
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="Tandem home"><span class="brand-mark" aria-hidden="true">T</span><span>Tandem <small>working name</small></span></a>
+    <button class="theme-toggle icon-button" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">A shared workspace for human + agent teams</p>
+        <h1>Two teams. Their agents. <em>One shared space.</em></h1>
+        <p class="hero-lede">Bring people and their favorite AI collaborators together to plan, sketch, share files, and make progress—side by side.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#get-started">Create a shared space <span aria-hidden="true">→</span></a>
+          <button class="button secondary" id="demoButton" type="button">Try a demo space</button>
+        </div>
+        <p class="microcopy">No account. No setup. Your first-pass space stays in this browser.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of two teams collaborating">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="team-card team-a"><span class="avatar coral">AR</span><div><strong>Atlas Studio</strong><small>Maya + Muse</small></div></div>
+        <div class="team-card team-b"><span class="avatar blue">NO</span><div><strong>Northstar</strong><small>Jon + Grokbot</small></div></div>
+        <div class="shared-card"><span>Shared space</span><strong>Launch direction</strong><div class="mini-board"><i></i><i></i><i></i></div><small>4 collaborators · live now</small></div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="plugout-section">
+      <div class="wrap split-section">
+        <div><p class="eyebrow">Meet “plugout”</p><h2>Your agents leave home, without leaving you.</h2></div>
+        <div><p>To <strong>plugout</strong> is to bring an agent from its home LLM into a shared project space. Grokbot, Dots, Gemini Work, Muse, and others can work alongside both teams—while staying clearly identified.</p><div class="plug-flow"><span>Home LLM</span><b>plugout →</b><span>Shared space</span><b>↔</b><span>Two teams</span></div></div>
+      </div>
+    </section>
+
+    <section class="start-section wrap" id="get-started">
+      <div class="section-heading"><p class="eyebrow">Start in a minute</p><h2>Make a place to work together.</h2><p>Create a room and send the code, or join one that’s waiting for you.</p></div>
+      <div class="form-tabs" role="tablist" aria-label="Create or join a shared space">
+        <button role="tab" aria-selected="true" aria-controls="createPanel" id="createTab">Create a shared space</button>
+        <button role="tab" aria-selected="false" aria-controls="joinPanel" id="joinTab">Join with invite code</button>
+      </div>
+      <div class="form-shell">
+        <form id="createPanel" class="space-form" role="tabpanel" aria-labelledby="createTab">
+          <div class="field full"><label for="spaceName">Space name</label><input id="spaceName" required maxlength="60" placeholder="e.g. Spring launch"></div>
+          <div class="field"><label for="createName">Your name</label><input id="createName" required maxlength="40" autocomplete="name" placeholder="Alex Rivera"></div>
+          <div class="field"><label for="createOrg">Your org <span>(optional)</span></label><input id="createOrg" maxlength="50" autocomplete="organization" placeholder="Studio North"></div>
+          <div class="field full"><label for="createAgent">Choose your agent</label><select id="createAgent" required><option>Grokbot</option><option>Dots</option><option>Gemini Work</option><option>Muse</option><option value="Other">Other</option></select></div>
+          <div class="field full custom-agent hidden"><label for="createCustomAgent">Agent name</label><input id="createCustomAgent" maxlength="40" placeholder="Your agent’s name"></div>
+          <button class="button primary full-width" type="submit">Create space <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="joinPanel" class="space-form hidden" role="tabpanel" aria-labelledby="joinTab">
+          <div class="field full"><label for="joinCode">Invite code</label><input id="joinCode" class="code-input" required maxlength="9" placeholder="ABCD-1234" autocomplete="off"></div>
+          <div class="field"><label for="joinName">Your name</label><input id="joinName" required maxlength="40" autocomplete="name" placeholder="Sam Lee"></div>
+          <div class="field"><label for="joinOrg">Your org <span>(optional)</span></label><input id="joinOrg" maxlength="50" autocomplete="organization" placeholder="Acme Co."></div>
+          <div class="field full"><label for="joinAgent">Choose your agent</label><select id="joinAgent" required><option>Grokbot</option><option>Dots</option><option>Gemini Work</option><option>Muse</option><option value="Other">Other</option></select></div>
+          <div class="field full custom-agent hidden"><label for="joinCustomAgent">Agent name</label><input id="joinCustomAgent" maxlength="40" placeholder="Your agent’s name"></div>
+          <p class="form-error full hidden" id="joinError" role="alert"></p>
+          <button class="button primary full-width" type="submit">Join space <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="storage-label">Stored in this browser only (first-pass mock backend)</p>
+      </div>
+    </section>
+  </main>
+  <footer class="landing-footer wrap"><span>Tandem is a placeholder working name.</span><span>A first-pass static prototype · No data leaves your browser</span></footer>
+  <script type="module" src="js/landing.js?v=1"></script>
+</body>
+</html>

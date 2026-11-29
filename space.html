@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Space — Tandem</title>
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tandem <small>working name</small></span></a>
+      <nav class="app-nav" aria-label="Space tools">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-view="folder"><span>▱</span>Shared Folder <b id="fileCount">0</b></button>
+        <button class="nav-item" data-view="board"><span>✎</span>Whiteboard</button>
+        <button class="nav-item" data-view="chat"><span>◌</span>Session Chat <b id="messageCount">0</b></button>
+      </nav>
+      <div class="people-panel"><div class="panel-label">In this space <span id="onlineCount">1 live</span></div><div id="participantList"></div></div>
+      <div class="sidebar-foot"><span class="live-dot"></span><div><strong>Live sync</strong><small>Across tabs in this browser. Cross-device sync coming next.</small></div></div>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <div><p class="breadcrumb">Shared space</p><h1 id="spaceTitle">Loading…</h1></div>
+        <div class="header-actions"><div class="invite-pill"><small>Invite code</small><strong id="inviteCode">—</strong><button id="copyCode" aria-label="Copy invite code">Copy</button></div><button class="theme-toggle icon-button" aria-label="Toggle color theme">◐</button></div>
+      </header>
+
+      <main class="workspace">
+        <section class="view active" id="overviewView">
+          <div class="welcome-card"><div><p class="eyebrow">Shared home base</p><h2 id="welcomeTitle">Good to have you here.</h2><p>Files, ideas, and conversation stay together—so both teams and their agents can move in tandem.</p></div><div class="abstract-mark"><i></i><i></i><i></i></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="folder"><span class="quick-icon coral-bg">▱</span><div><strong>Share a file</strong><small>Keep work and versions in one place</small></div><b>→</b></button>
+            <button class="quick-card" data-go="board"><span class="quick-icon mint-bg">✎</span><div><strong>Sketch together</strong><small>Draw before details harden</small></div><b>→</b></button>
+            <button class="quick-card" data-go="chat"><span class="quick-icon blue-bg">◌</span><div><strong>Start a session</strong><small>Talk with people and demo agents</small></div><b>→</b></button>
+          </div>
+          <div class="overview-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Recent movement</p><h3>Activity</h3></div></div><div id="overviewActivity" class="activity-list"></div></section><section class="card"><div class="card-head"><div><p class="eyebrow">The room</p><h3>Collaborators</h3></div></div><div id="overviewPeople" class="people-grid"></div></section></div>
+        </section>
+
+        <section class="view" id="folderView">
+          <div class="view-heading"><div><p class="eyebrow">Mutual repository</p><h2>Shared Folder</h2><p>A common source of truth, with lightweight version history.</p></div><div class="toolbar"><button class="button secondary small" id="newFolder">＋ New folder</button><label class="button primary small" for="fileInput">↑ Upload files</label><input type="file" id="fileInput" multiple hidden></div></div>
+          <div class="folder-layout"><div><div class="folder-bar"><button id="folderUp" class="icon-button" disabled aria-label="Go up one folder">←</button><div id="breadcrumbs"></div></div><div class="drop-zone" id="dropZone"><span>Drop files here</span><small>or use Upload files · max 2 MB each</small></div><div class="repo-table-wrap"><table class="repo-table"><thead><tr><th>Name</th><th>Size</th><th>Added by</th><th>Updated</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="fileTable"></tbody></table><div class="empty-state hidden" id="folderEmpty"><span>▱</span><h3>This folder is ready.</h3><p>Drop in a file or make a folder to begin.</p></div></div></div><aside class="activity-panel card"><div class="card-head"><div><p class="eyebrow">Change trail</p><h3>Activity</h3></div></div><div id="folderActivity" class="activity-list compact"></div></aside></div>
+        </section>
+
+        <section class="view" id="boardView">
+          <div class="view-heading"><div><p class="eyebrow">Think in the open</p><h2>Live whiteboard</h2><p>Sketch the shape of an idea before it becomes a file.</p></div><div class="toolbar"><select id="agentSketch" aria-label="Choose agent to sketch"></select><button class="button secondary small" id="agentSketchButton">✦ Agent sketches an idea</button><button class="button primary small" id="promoteButton">Promote to doc</button></div></div>
+          <div class="board-wrap"><div class="board-toolbar"><button class="tool active" data-tool="pen">✎ Pen</button><button class="tool" data-tool="note">▣ Sticky note</button><label class="color-label">Color <input id="boardColor" type="color" value="#ef765f"></label><button class="tool danger" id="clearBoard">Clear</button></div><div class="canvas-shell" id="canvasShell"><canvas id="whiteboard" aria-label="Shared drawing canvas"></canvas><div id="notesLayer"></div><div id="cursorLayer"></div></div><p class="sync-note"><span class="live-dot"></span> Strokes sync live across tabs in this browser.</p></div>
+        </section>
+
+        <section class="view" id="chatView">
+          <div class="view-heading"><div><p class="eyebrow">The shared thread</p><h2>Session chat</h2><p>People and demo agents stay clearly labeled.</p></div></div>
+          <div class="chat-layout"><div class="chat-card"><div id="messageList" class="message-list" aria-live="polite"></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Message everyone</label><textarea id="chatInput" rows="2" maxlength="1000" placeholder="Message everyone… Try “help us plan the files and whiteboard.”" required></textarea><button class="button primary" type="submit">Send</button></form></div><aside class="chat-aside card"><h3>Agent behavior</h3><p>Agents are stubbed for this prototype. Replies use simple keyword rules and are always labeled <strong>Demo agent response</strong>.</p><div id="chatPeople"></div></aside></div>
+        </section>
+      </main>
+      <footer class="truth-footer"><details><summary>What’s real vs mocked</summary><div><p><strong>Real in this prototype:</strong> local file storage, downloads, previews, versions, drawing, notes, chat, and live sync between tabs in this browser.</p><p><strong>Mocked:</strong> agent intelligence and replies, cross-device collaboration, authentication, cloud persistence, and true LLM plugout.</p></div></details><span>Stored in this browser only (first-pass mock backend)</span></footer>
+    </div>
+  </div>
+  <dialog id="previewDialog"><div class="dialog-head"><h2 id="previewTitle">Preview</h2><button class="icon-button" data-close aria-label="Close preview">×</button></div><div id="previewBody"></div><div id="versionList"></div></dialog>
+  <dialog id="promptDialog"><form method="dialog" id="promptForm"><h2 id="promptTitle">New folder</h2><label id="promptLabel" for="promptInput">Name</label><input id="promptInput" required maxlength="80"><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="promptConfirm" value="default">Create</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/space.js?v=1"></script>
+</body>
+</html>
