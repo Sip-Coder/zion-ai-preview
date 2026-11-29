@@ -18,6 +18,10 @@ The site is ready for GitHub Pages. The included `.nojekyll` file keeps Pages fr
 - Shared Folder with drag-and-drop upload, folders, same-name versioning, commit messages, preview, download, and activity history.
 - Whiteboard with pen strokes, sticky notes, agent demo sketches, and promotion of notes to a Markdown file.
 - Session chat with keyword-aware, clearly labeled demo-agent replies.
+- A per-project news-style Feed whose top story updates automatically from files and versions, whiteboard work, promoted documents, joins, and notable chat messages.
+- Member-authored news updates, input requests with optional due dates, and resolution tracking.
+- A projects index for every space stored in this browser, alongside three clearly labeled fictional demo projects.
+- Read-only project windows via same-browser live links or portable, compressed, feed-only snapshot URLs. Snapshots contain project name, parties, and feed items—never file contents.
 - Live updates between tabs/windows of the same browser using `BroadcastChannel`, with the `storage` event as a fallback.
 - Responsive light/dark-friendly UI with keyboard focus states and accessible labels.
 
@@ -27,13 +31,13 @@ All space data is stored in browser `localStorage`. File content is base64-encod
 
 > Stored in this browser only (first-pass mock backend)
 
-Live sync is honestly limited to tabs in the same browser. There is no authentication, cloud persistence, cross-device synchronization, or real agent connection.
+Live sync and live read-only links are honestly limited to tabs in the same browser. Snapshot links work across devices because the feed data is encoded into the URL, but they are point-in-time copies. There is no authentication, cloud persistence, cross-device live synchronization, or real agent connection.
 
 ## Real vs mocked
 
-**Real in this prototype:** local persistence, file workflows, version history, previews/downloads, board interactions, note-to-document promotion, chat storage, and same-browser live synchronization.
+**Real in this prototype:** local persistence, file workflows, version history, previews/downloads, board interactions, note-to-document promotion, chat storage, Project Feed, input-request tracking, same-browser live read-only links, portable snapshot links, and same-browser live synchronization.
 
-**Mocked:** agent reasoning and responses, agent plugout, identity/authentication, cloud storage, and cross-device real-time collaboration.
+**Mocked or absent:** the demo projects and agent responses are mocked. Agent plugout, identity/authentication, cloud storage, and cross-device real-time collaboration are absent. Read-only is enforced by the UI only; it is not backed by authentication or access control.
 
 ## Suggested next steps
 

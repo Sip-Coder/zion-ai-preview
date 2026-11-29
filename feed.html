@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A read-only Tandem project feed.">
+  <title>Read-only project feed — Tandem</title>
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body class="readonly-body">
+  <header class="site-header wrap"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tandem <small>working name</small></span></a><button class="theme-toggle icon-button" aria-label="Toggle color theme">◐</button></header>
+  <main id="readonlyApp" class="readonly-page wrap hidden">
+    <div id="readonlyBanner" class="readonly-banner"></div>
+    <header class="readonly-heading"><div><p class="eyebrow">Shared project window</p><h1 id="readonlyTitle"></h1><p id="readonlyParties"></p></div><div id="snapshotLabel" class="snapshot-label hidden"></div></header>
+    <section class="progress-grid" aria-label="Project progress summary"><div><strong id="updateTotal">0</strong><span>Updates</span></div><div><strong id="fileTotal">0</strong><span>Files</span></div><div><strong id="requestTotal">0</strong><span>Open input requests</span></div></section>
+    <section id="viewerRequests" class="awaiting-box viewer-awaiting hidden"><div><p class="eyebrow">Your input needed</p><h2 id="viewerRequestTitle"></h2></div><div id="viewerRequestList" class="readonly-request-list"></div></section>
+    <section><div id="readonlyTop"></div><div class="latest-heading"><p class="eyebrow">Reverse chronological</p><h2>Latest updates</h2></div><div id="readonlyLatest" class="feed-list"></div></section>
+    <p class="readonly-note">This view contains project feed information only. File contents, chat controls, uploads, and editing tools are not included.</p>
+  </main>
+  <main id="feedError" class="feed-error wrap hidden"><h1>Project feed unavailable</h1><p id="feedErrorText"></p><a class="button primary" href="feeds.html">View projects</a></main>
+  <script type="module" src="js/feed.js?v=2"></script>
+</body>
+</html>
