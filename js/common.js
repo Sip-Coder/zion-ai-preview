@@ -1,23 +1,27 @@
-export const STORAGE_PREFIX = 'tandem:space:';
+export const STORAGE_PREFIX = 'zion-ai:space:';
+export const SESSION_PREFIX = 'zion-ai:me:';
+export const CHANNEL_PREFIX = 'zion-ai:';
+const THEME_KEY = 'zion-ai:theme';
+const LAST_UPDATE_KEY = 'zion-ai:last-update';
 export const AGENTS = ['Grokbot','Dots','Gemini Work','Muse'];
 
 export function uid(prefix='id'){return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`}
 export function normalizeCode(code){return String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(.{4})(.+)$/,'$1-$2').slice(0,9)}
 export function makeCode(){const letters='ABCDEFGHJKLMNPQRSTUVWXYZ', nums='23456789';return Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join('')+'-'+Array.from({length:4},()=>nums[Math.floor(Math.random()*nums.length)]).join('')}
 export function getSpace(code){try{return JSON.parse(localStorage.getItem(STORAGE_PREFIX+normalizeCode(code)))}catch{return null}}
-export function saveSpace(space,source='local'){space.updatedAt=Date.now();localStorage.setItem(STORAGE_PREFIX+space.code,JSON.stringify(space));localStorage.setItem('tandem:last-update',JSON.stringify({code:space.code,at:space.updatedAt,source}));return space}
+export function saveSpace(space,source='local'){space.updatedAt=Date.now();localStorage.setItem(STORAGE_PREFIX+space.code,JSON.stringify(space));localStorage.setItem(LAST_UPDATE_KEY,JSON.stringify({code:space.code,at:space.updatedAt,source}));return space}
 export function initials(name){return String(name||'?').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
 export function esc(value){const el=document.createElement('div');el.textContent=String(value??'');return el.innerHTML}
 export function fmtTime(ts){const d=new Date(ts);const diff=Date.now()-d;if(diff<60000)return 'just now';if(diff<3600000)return `${Math.floor(diff/60000)}m ago`;if(d.toDateString()===new Date().toDateString())return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toLocaleDateString([],{month:'short',day:'numeric'})}
 export function formatBytes(n){if(n===0)return '0 B';if(!n)return '—';const units=['B','KB','MB'];const i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),2);return `${(n/1024**i).toFixed(i?1:0)} ${units[i]}`}
 export function avatarColor(name){const colors=['coral','blue'];return colors[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%colors.length]}
-export function setupTheme(){const saved=localStorage.getItem('tandem:theme');if(saved)document.documentElement.dataset.theme=saved;document.querySelectorAll('.theme-toggle').forEach(btn=>btn.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('tandem:theme',next)}))}
+export function setupTheme(){const saved=localStorage.getItem(THEME_KEY);if(saved)document.documentElement.dataset.theme=saved;document.querySelectorAll('.theme-toggle').forEach(btn=>btn.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem(THEME_KEY,next)}))}
 export function participant(name,org,agent,side){return {side,human:{id:uid('human'),name,org,role:'Human'},agent:{id:uid('agent'),name:agent,role:'Agent',llm:agent}}}
 export function partyNames(parties=[]){return parties.filter(Boolean).flatMap(p=>[p.human.name,p.human.org]).filter(Boolean)}
-export function feedItem({type,headline,body='',at=Date.now(),author='Tandem',authorRole='System',awaitingInput=null,source=type}){return {id:uid('feed'),type,headline,body,at,author,authorRole,awaitingInput,source}}
+export function feedItem({type,headline,body='',at=Date.now(),author='Zion AI',authorRole='System',awaitingInput=null,source=type}){return {id:uid('feed'),type,headline,body,at,author,authorRole,awaitingInput,source}}
 export function ensureFeed(space){if(!Array.isArray(space.feed))space.feed=[];return space.feed}
 export function addFeedItem(space,item){ensureFeed(space).push(feedItem(item));return space.feed.at(-1)}
-export function baseSpace({code,name,creator,org,agent,demo=false}){const now=Date.now(),space={code,name,createdAt:now,updatedAt:now,demo,parties:[participant(creator,org,agent,'A'),null],files:[],folders:[],activities:[{id:uid('act'),type:'space',text:`${creator} created the space`,at:now}],feed:[],board:{strokes:[],notes:[],diagrams:[]},messages:[{id:uid('msg'),senderId:'system',senderName:'Tandem',role:'System',text:`Welcome to ${name}. Share this space’s invite code when you’re ready for the other team.`,at:now}]};addFeedItem(space,{type:'join',headline:`${creator} started ${name}`,body:org?`${org} opened the project space.`:'The project space is ready for collaborators.',at:now,author:creator,authorRole:'Human',source:'join'});return space}
+export function baseSpace({code,name,creator,org,agent,demo=false}){const now=Date.now(),space={code,name,createdAt:now,updatedAt:now,demo,parties:[participant(creator,org,agent,'A'),null],files:[],folders:[],activities:[{id:uid('act'),type:'space',text:`${creator} created the space`,at:now}],feed:[],board:{strokes:[],notes:[],diagrams:[]},messages:[{id:uid('msg'),senderId:'system',senderName:'Zion AI',role:'System',text:`Welcome to ${name}. Share this space’s invite code when you’re ready for the other team.`,at:now}]};addFeedItem(space,{type:'join',headline:`${creator} started ${name}`,body:org?`${org} opened the project space.`:'The project space is ready for collaborators.',at:now,author:creator,authorRole:'Human',source:'join'});return space}
 
 export function demoProjects(){const now=Date.now(),day=86400000;return [
   {id:'harbor-health',name:'Harbor Health pilot',parties:['Harbor Health','Fieldnote Research'],feed:[

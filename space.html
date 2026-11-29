@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shared Space — Tandem</title>
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <title>Shared Space — Zion AI</title>
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body class="app-body">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html"><span class="brand-mark">T</span><span>Tandem <small>working name</small></span></a>
+      <a class="brand" href="index.html"><span class="brand-mark">Z</span><span>Zion AI</span></a>
       <nav class="app-nav" aria-label="Space tools">
         <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
         <button class="nav-item" data-view="feed"><span>◉</span>Feed <b id="feedCount">0</b></button>
@@ -28,7 +28,7 @@
 
       <main class="workspace">
         <section class="view active" id="overviewView">
-          <div class="welcome-card"><div><p class="eyebrow">Shared home base</p><h2 id="welcomeTitle">Good to have you here.</h2><p>Files, ideas, and conversation stay together—so both teams and their agents can move in tandem.</p></div><div class="abstract-mark"><i></i><i></i><i></i></div></div>
+          <div class="welcome-card"><div><p class="eyebrow">Shared home base</p><h2 id="welcomeTitle">Good to have you here.</h2><p>Files, ideas, and conversation stay together—so both teams and their agents can move forward together.</p></div><div class="abstract-mark"><i></i><i></i><i></i></div></div>
           <div class="quick-grid">
             <button class="quick-card" data-go="folder"><span class="quick-icon coral-bg">▱</span><div><strong>Share a file</strong><small>Keep work and versions in one place</small></div><b>→</b></button>
             <button class="quick-card" data-go="board"><span class="quick-icon mint-bg">✎</span><div><strong>Sketch together</strong><small>Draw before details harden</small></div><b>→</b></button>
@@ -74,6 +74,6 @@
   <dialog id="previewDialog"><div class="dialog-head"><h2 id="previewTitle">Preview</h2><button class="icon-button" data-close aria-label="Close preview">×</button></div><div id="previewBody"></div><div id="versionList"></div></dialog>
   <dialog id="promptDialog"><form method="dialog" id="promptForm"><h2 id="promptTitle">New folder</h2><label id="promptLabel" for="promptInput">Name</label><input id="promptInput" required maxlength="80"><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="promptConfirm" value="default">Create</button></div></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/space.js?v=2"></script>
+  <script type="module" src="js/space.js?v=3"></script>
 </body>
 </html>

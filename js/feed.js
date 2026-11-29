@@ -1,4 +1,4 @@
-import {demoProjects,ensureFeed,esc,fmtTime,getSpace,normalizeCode,setupTheme} from './common.js?v=2';
+import {CHANNEL_PREFIX,STORAGE_PREFIX,demoProjects,ensureFeed,esc,fmtTime,getSpace,normalizeCode,setupTheme} from './common.js?v=3';
 setupTheme();
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),viewer=params.get('viewer')?.trim()||'Guest';
 let project=null,mode='',channel=null;
@@ -25,10 +25,10 @@ async function start(){
       project=getSpace(code);mode='live';
       if(!project)throw new Error('This live link only works where the project is stored in this browser.');
       try{
-        channel=new BroadcastChannel(`tandem:${code}`);
+        channel=new BroadcastChannel(CHANNEL_PREFIX+code);
         channel.onmessage=e=>{if(e.data.type==='refresh'){project=getSpace(code)||project;render()}};
       }catch{}
-      addEventListener('storage',e=>{if(e.key===`tandem:space:${code}`){project=getSpace(code)||project;render()}});
+      addEventListener('storage',e=>{if(e.key===STORAGE_PREFIX+code){project=getSpace(code)||project;render()}});
     }else throw new Error('No project was specified in this link.');
     render();
   }catch(error){fail(error.message||'The link could not be opened.')}

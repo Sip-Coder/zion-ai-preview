@@ -1,6 +1,10 @@
-# Tandem (placeholder working name)
+# Zion AI
 
-Tandem is a first-pass static prototype for a shared workspace where two parties—and the AI agents they bring from different LLMs—work side by side. The product term **plugout** describes an agent leaving its home LLM context to join a shared project space.
+Zion AI is a first-pass static prototype for a shared workspace where two parties—and the AI agents they bring from different LLMs—work side by side. The product term **plugout** describes an agent leaving its home LLM context to join a shared project space.
+
+Preview: https://sip-coder.github.io/zion-ai-preview/
+
+Repository: https://github.com/Sip-Coder/zion-ai
 
 ## Run it
 
