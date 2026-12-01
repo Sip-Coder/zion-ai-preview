@@ -1,4 +1,4 @@
-import {CHANNEL_PREFIX,STORAGE_PREFIX,demoProjects,ensureFeed,esc,fmtTime,getSpace,normalizeCode,setupTheme} from './common.js?v=3';
+import {CHANNEL_PREFIX,STORAGE_PREFIX,demoProjects,ensureFeed,esc,fmtTime,getSpace,normalizeCode,setupTheme} from './common.js?v=4';
 setupTheme();
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search),viewer=params.get('viewer')?.trim()||'Guest';
 let project=null,mode='',channel=null;

@@ -1,4 +1,4 @@
-import {SESSION_PREFIX,addFeedItem,baseSpace,createDemo,getSpace,makeCode,normalizeCode,participant,saveSpace,setupTheme} from './common.js?v=3';
+import {SESSION_PREFIX,addFeedItem,baseSpace,createDemo,getSpace,makeCode,normalizeCode,participant,saveSpace,setupTheme} from './common.js?v=4';
 setupTheme();
 const $=s=>document.querySelector(s);
 const createTab=$('#createTab'),joinTab=$('#joinTab'),createPanel=$('#createPanel'),joinPanel=$('#joinPanel');
