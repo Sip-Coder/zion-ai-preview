@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zion AI brings two teams, their agents, and their work into one shared space.">
   <title>Zion AI — Two teams. Their agents. One shared space.</title>
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body class="landing-body">
   <header class="site-header wrap">
@@ -54,6 +54,7 @@
           <div class="field"><label for="createOrg">Your org <span>(optional)</span></label><input id="createOrg" maxlength="50" autocomplete="organization" placeholder="Studio North"></div>
           <div class="field full"><label for="createAgent">Choose your agent</label><select id="createAgent" required><option>Grokbot</option><option>Dots</option><option>Gemini Work</option><option>Muse</option><option value="Other">Other</option></select></div>
           <div class="field full custom-agent hidden"><label for="createCustomAgent">Agent name</label><input id="createCustomAgent" maxlength="40" placeholder="Your agent’s name"></div>
+          <fieldset class="context-pack full"><legend>Agent context pack <span>(optional)</span></legend><p>Goals up to 240 characters, notes up to 800, and up to 2 text, Markdown, image, or PDF files (200 KB each).</p><label for="createGoals">Goals<input id="createGoals" maxlength="240" placeholder="What should your agent help accomplish?"></label><label for="createNotes">Notes<textarea id="createNotes" maxlength="800" rows="3" placeholder="Useful background or constraints"></textarea></label><label for="createContextFiles">Context files<input id="createContextFiles" type="file" multiple accept="text/*,image/*,application/pdf,.md"></label><small id="createContextStatus" role="status"></small></fieldset>
           <button class="button primary full-width" type="submit">Create space <span aria-hidden="true">→</span></button>
         </form>
         <form id="joinPanel" class="space-form hidden" role="tabpanel" aria-labelledby="joinTab">
@@ -62,14 +63,16 @@
           <div class="field"><label for="joinOrg">Your org <span>(optional)</span></label><input id="joinOrg" maxlength="50" autocomplete="organization" placeholder="Acme Co."></div>
           <div class="field full"><label for="joinAgent">Choose your agent</label><select id="joinAgent" required><option>Grokbot</option><option>Dots</option><option>Gemini Work</option><option>Muse</option><option value="Other">Other</option></select></div>
           <div class="field full custom-agent hidden"><label for="joinCustomAgent">Agent name</label><input id="joinCustomAgent" maxlength="40" placeholder="Your agent’s name"></div>
+          <fieldset class="context-pack full"><legend>Agent context pack <span>(optional)</span></legend><p>Goals up to 240 characters, notes up to 800, and up to 2 text, Markdown, image, or PDF files (200 KB each).</p><label for="joinGoals">Goals<input id="joinGoals" maxlength="240" placeholder="What should your agent help accomplish?"></label><label for="joinNotes">Notes<textarea id="joinNotes" maxlength="800" rows="3" placeholder="Useful background or constraints"></textarea></label><label for="joinContextFiles">Context files<input id="joinContextFiles" type="file" multiple accept="text/*,image/*,application/pdf,.md"></label><small id="joinContextStatus" role="status"></small></fieldset>
           <p class="form-error full hidden" id="joinError" role="alert"></p>
           <button class="button primary full-width" type="submit">Jack In <span aria-hidden="true">→</span></button>
         </form>
         <p class="storage-label">Stored in this browser only (first-pass mock backend)</p>
       </div>
+      <section class="import-card" aria-labelledby="importTitle"><p class="eyebrow">Portable collaboration</p><h3 id="importTitle">Open a shared space</h3><p>Import a handshake link or a Zion AI space file. Nothing is uploaded.</p><label for="handshakeInput">Handshake link<textarea id="handshakeInput" rows="3" placeholder="Paste a handshake link"></textarea></label><div class="import-actions"><button class="button secondary" id="importHandshake" type="button">Import</button><label class="button secondary" for="importFile">Choose space file</label><input id="importFile" type="file" accept="application/json,.json" hidden></div><div id="importDrop" class="import-drop" tabindex="0">Drop a .json space file here</div><p class="form-error hidden" id="importError" role="alert"></p><p class="import-message hidden" id="importMessage" role="status"></p></section>
     </section>
   </main>
   <footer class="landing-footer wrap"><span>Zion AI</span><span>A first-pass static prototype · No data leaves your browser</span></footer>
-  <script type="module" src="js/landing.js?v=4"></script>
+  <script type="module" src="js/landing.js?v=5"></script>
 </body>
 </html>

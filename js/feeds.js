@@ -1,4 +1,4 @@
-import {STORAGE_PREFIX,demoProjects,ensureFeed,esc,fmtTime,setupTheme} from './common.js?v=4';
+import {STORAGE_PREFIX,demoProjects,ensureFeed,esc,fmtTime,setupTheme} from './common.js?v=5';
 setupTheme();
 const $=s=>document.querySelector(s);
 function projectsInBrowser(){const projects=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(STORAGE_PREFIX))continue;try{const space=JSON.parse(localStorage.getItem(key));if(space?.code&&space?.name)projects.push(space)}catch{}}return projects.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))}

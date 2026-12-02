@@ -56,3 +56,8 @@ Everything discussed so far that is **not built yet**. Check items off as they s
 ## Status update (Nov 29, 2026, 6:30 PM PT)
 
 - **Supabase backend: still blocked.** Jonathan approved pausing Sipopedia-QA, but Supabase refused: "Cannot pause project while it is currently hibernating. Please reach out to support." Waking it (restore, a test query) also failed, and creating the free `zion-ai` project (quoted $0/month) still hits the 2-free-project limit. Nothing was created, paused, deleted, or paid for; Sip-Studies was not touched.
+
+
+## Status update (Dec 1, 2026, 7:20 PM PT)
+
+- **Portable space handshake and agent context packs shipped in the preview.** On Jack In, a person can attach goals, notes, and small files for their agent. Demo agent intros and replies use that pack. A space can be exported as a handshake link or a downloadable file and imported on another device, so two user-and-agent pairs can meet without a backend. Cross-device live sync is still not real. The read-only project feed is unchanged. Supabase remains blocked.

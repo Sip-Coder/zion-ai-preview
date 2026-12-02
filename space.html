@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shared Space — Zion AI</title>
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body class="app-body">
   <div class="app-shell">
@@ -35,6 +35,7 @@
             <button class="quick-card" data-go="chat"><span class="quick-icon blue-bg">◌</span><div><strong>Start a session</strong><small>Talk with people and demo agents</small></div><b>→</b></button>
           </div>
           <div class="overview-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Recent movement</p><h3>Activity</h3></div></div><div id="overviewActivity" class="activity-list"></div></section><section class="card"><div class="card-head"><div><p class="eyebrow">The room</p><h3>Collaborators</h3></div></div><div id="overviewPeople" class="people-grid"></div></section></div>
+          <div class="overview-grid portable-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Agent handoff</p><h3>Context packs</h3></div></div><div id="contextPacks" class="context-pack-list"></div></section><section class="card handshake-card"><p class="eyebrow">Portable collaboration</p><h3>Share this space</h3><p>This copies the whole space so someone on another device can open it. Nothing is sent anywhere.</p><button class="button primary" id="copyHandshake" type="button">Copy handshake link</button><p class="handshake-status" id="handshakeStatus" role="status"></p><button class="button secondary" id="downloadSpace" type="button">Download space file</button></section></div>
         </section>
 
         <section class="view" id="feedView">
@@ -68,12 +69,12 @@
           <div class="chat-layout"><div class="chat-card"><div id="messageList" class="message-list" aria-live="polite"></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Message everyone</label><textarea id="chatInput" rows="2" maxlength="1000" placeholder="Message everyone… Try “help us plan the files and whiteboard.”" required></textarea><button class="button primary" type="submit">Send</button></form></div><aside class="chat-aside card"><h3>Agent behavior</h3><p>Agents are stubbed for this prototype. Replies use simple keyword rules and are always labeled <strong>Demo agent response</strong>.</p><div id="chatPeople"></div></aside></div>
         </section>
       </main>
-      <footer class="truth-footer"><details><summary>What’s real vs mocked</summary><div><p><strong>Real in this prototype:</strong> local file workflows, drawing, chat, Project Feed, same-browser live links, and portable feed-only snapshot links.</p><p><strong>Mocked or absent:</strong> demo projects and agent replies are mocked. There is no cross-device live sync, cloud persistence, or authentication. Read-only is enforced by the UI only, not access control.</p></div></details><span>Stored in this browser only (first-pass mock backend)</span></footer>
+      <footer class="truth-footer"><details><summary>What’s real vs mocked</summary><div><p><strong>Real in this prototype:</strong> local file workflows, drawing, chat, Project Feed, same-browser live links, unchanged feed-only snapshots, and portable whole-space handshake links/files.</p><p><strong>Mocked or absent:</strong> demo projects and agent replies are mocked. Handshakes copy local data but do not provide cross-device live sync. There is no cloud persistence or authentication. Read-only is enforced by the UI only, not access control.</p></div></details><span>Stored in this browser only (first-pass mock backend)</span></footer>
     </div>
   </div>
   <dialog id="previewDialog"><div class="dialog-head"><h2 id="previewTitle">Preview</h2><button class="icon-button" data-close aria-label="Close preview">×</button></div><div id="previewBody"></div><div id="versionList"></div></dialog>
   <dialog id="promptDialog"><form method="dialog" id="promptForm"><h2 id="promptTitle">New folder</h2><label id="promptLabel" for="promptInput">Name</label><input id="promptInput" required maxlength="80"><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="promptConfirm" value="default">Create</button></div></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/space.js?v=4"></script>
+  <script type="module" src="js/space.js?v=5"></script>
 </body>
 </html>
