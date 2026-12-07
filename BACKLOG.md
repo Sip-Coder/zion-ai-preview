@@ -1,10 +1,10 @@
-# Zion AI Backlog
+# Extra Player Backlog
 
 Everything discussed so far that is **not built yet**. Check items off as they ship.
 
 ## Status
 
-- Renamed from Tandem to **Zion AI** (done).
+- Renamed again from the earlier working brand to **Extra Player** (done).
 - Source repo `Sip-Coder/zion-ai` is **private**. Preview repo `Sip-Coder/zion-ai-preview` is **public** (needed for GitHub Pages).
 - Preview: https://sip-coder.github.io/zion-ai-preview/
 - Current preview is a demo: data, live sync, and invite codes only work within one browser, and agent replies are scripted.

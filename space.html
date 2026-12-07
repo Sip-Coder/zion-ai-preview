@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shared Space — Zion AI</title>
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <title>Shared Space — Extra Player</title>
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body class="app-body">
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html"><span class="brand-mark">Z</span><span>Zion AI</span></a>
+      <a class="brand" href="index.html" aria-label="Extra Player home"><span class="brand-mark" aria-hidden="true">E</span><span>Extra Player</span></a>
       <nav class="app-nav" aria-label="Space tools">
         <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
         <button class="nav-item" data-view="feed"><span>◉</span>Feed <b id="feedCount">0</b></button>
@@ -34,7 +34,7 @@
             <button class="quick-card" data-go="board"><span class="quick-icon mint-bg">✎</span><div><strong>Sketch together</strong><small>Draw before details harden</small></div><b>→</b></button>
             <button class="quick-card" data-go="chat"><span class="quick-icon blue-bg">◌</span><div><strong>Start a session</strong><small>Talk with people and demo agents</small></div><b>→</b></button>
           </div>
-          <div class="overview-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Recent movement</p><h3>Activity</h3></div></div><div id="overviewActivity" class="activity-list"></div></section><section class="card"><div class="card-head"><div><p class="eyebrow">The room</p><h3>Collaborators</h3></div></div><div id="overviewPeople" class="people-grid"></div></section></div>
+          <div class="overview-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Recent movement</p><h3>Activity</h3></div></div><div id="overviewActivity" class="activity-list"></div></section><section class="card"><div class="card-head"><div><p class="eyebrow">LAN Center</p><h3>Collaborators</h3></div></div><div id="overviewPeople" class="people-grid"></div></section></div>
           <div class="overview-grid portable-grid"><section class="card"><div class="card-head"><div><p class="eyebrow">Agent handoff</p><h3>Context packs</h3></div></div><div id="contextPacks" class="context-pack-list"></div></section><section class="card handshake-card"><p class="eyebrow">Portable collaboration</p><h3>Share this space</h3><p>This copies the whole space so someone on another device can open it. Nothing is sent anywhere.</p><button class="button primary" id="copyHandshake" type="button">Copy handshake link</button><p class="handshake-status" id="handshakeStatus" role="status"></p><button class="button secondary" id="downloadSpace" type="button">Download space file</button></section></div>
         </section>
 
@@ -75,6 +75,6 @@
   <dialog id="previewDialog"><div class="dialog-head"><h2 id="previewTitle">Preview</h2><button class="icon-button" data-close aria-label="Close preview">×</button></div><div id="previewBody"></div><div id="versionList"></div></dialog>
   <dialog id="promptDialog"><form method="dialog" id="promptForm"><h2 id="promptTitle">New folder</h2><label id="promptLabel" for="promptInput">Name</label><input id="promptInput" required maxlength="80"><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="promptConfirm" value="default">Create</button></div></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/space.js?v=5"></script>
+  <script type="module" src="js/space.js?v=6"></script>
 </body>
 </html>

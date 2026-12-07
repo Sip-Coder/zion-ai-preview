@@ -1,8 +1,12 @@
-export const STORAGE_PREFIX = 'zion-ai:space:';
-export const SESSION_PREFIX = 'zion-ai:me:';
-export const CHANNEL_PREFIX = 'zion-ai:';
-const THEME_KEY = 'zion-ai:theme';
-const LAST_UPDATE_KEY = 'zion-ai:last-update';
+const KEY_PREFIX = 'extra-player:';
+export const STORAGE_PREFIX = KEY_PREFIX+'space:';
+export const SESSION_PREFIX = KEY_PREFIX+'me:';
+export const CHANNEL_PREFIX = KEY_PREFIX;
+const THEME_KEY = KEY_PREFIX+'theme';
+const LAST_UPDATE_KEY = KEY_PREFIX+'last-update';
+export const SPACE_KIND = 'extra-player-space';
+export const LEGACY_SPACE_KIND = 'zion-ai-space';
+export const SPACE_KINDS = [SPACE_KIND,LEGACY_SPACE_KIND];
 export const AGENTS = ['Grokbot','Dots','Gemini Work','Muse'];
 export const CONTEXT_FILE_LIMIT = 200*1024;
 export const CONTEXT_FILE_COUNT = 2;
@@ -11,8 +15,8 @@ export function bytesToBase64url(bytes){let binary='';for(let i=0;i<bytes.length
 export function base64urlBytes(value){const base=String(value).replace(/-/g,'+').replace(/_/g,'/'),binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,c=>c.charCodeAt(0))}
 export async function encodePayload(payload,compressedPrefix,plainPrefix){const bytes=new TextEncoder().encode(JSON.stringify(payload));if('CompressionStream'in window){const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return `${compressedPrefix}.${bytesToBase64url(new Uint8Array(await new Response(stream).arrayBuffer()))}`}return `${plainPrefix}.${bytesToBase64url(bytes)}`}
 export async function decodePayload(value){const [kind,data]=String(value||'').split('.',2);if(!data||!['z','j','s','t'].includes(kind))throw new Error('Unknown payload format');let bytes=base64urlBytes(data);if(['z','s'].includes(kind)){if(!('DecompressionStream'in window))throw new Error('This browser cannot open compressed payloads.');const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));bytes=new Uint8Array(await new Response(stream).arrayBuffer())}return JSON.parse(new TextDecoder().decode(bytes))}
-export function encodeSpaceBundle(space){return encodePayload({kind:'zion-ai-space',version:1,exportedAt:Date.now(),space},'s','t')}
-export async function decodeSpaceBundle(value){const prefix=String(value||'').split('.',1)[0];if(!['s','t'].includes(prefix))throw new Error('This is not a Zion AI space handshake.');const bundle=await decodePayload(value);if(bundle?.kind!=='zion-ai-space'||bundle?.version!==1||!bundle.space)throw new Error('This is not a valid Zion AI space file.');return bundle}
+export function encodeSpaceBundle(space){return encodePayload({kind:SPACE_KIND,version:1,exportedAt:Date.now(),space},'s','t')}
+export async function decodeSpaceBundle(value){const prefix=String(value||'').split('.',1)[0];if(!['s','t'].includes(prefix))throw new Error('This is not an Extra Player space handshake.');const bundle=await decodePayload(value);if(!SPACE_KINDS.includes(bundle?.kind)||bundle?.version!==1||!bundle.space)throw new Error('This is not a valid Extra Player space file.');return bundle}
 
 export function uid(prefix='id'){return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`}
 export function normalizeCode(code){return String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(.{4})(.+)$/,'$1-$2').slice(0,9)}
@@ -29,10 +33,10 @@ export function participant(name,org,agent,side,context=null){return {side,human
 export function contextSummary(context){if(!context)return'';const parts=[];if(context.goals)parts.push(`the goal “${context.goals.slice(0,120)}”`);else if(context.notes)parts.push(`the notes “${context.notes.slice(0,120)}”`);if(context.files?.length)parts.push(`${context.files.length===1?'the file':'the files'} ${context.files.map(f=>f.name).join(', ')}`);return parts.join(' and ')}
 export function addAgentIntro(space,party){const summary=contextSummary(party.context),at=Date.now();space.messages.push({id:uid('msg'),senderId:party.agent.id,senderName:party.agent.name,role:'Agent',llm:party.agent.llm||party.agent.name,demo:true,text:summary?`Demo context loaded. I’ll keep ${summary} in view as we work together.`:'I’m jacked in and ready to help both teams turn the shared work into clear next steps.',at});return at}
 export function partyNames(parties=[]){return parties.filter(Boolean).flatMap(p=>[p.human.name,p.human.org]).filter(Boolean)}
-export function feedItem({type,headline,body='',at=Date.now(),author='Zion AI',authorRole='System',awaitingInput=null,source=type}){return {id:uid('feed'),type,headline,body,at,author,authorRole,awaitingInput,source}}
+export function feedItem({type,headline,body='',at=Date.now(),author='Extra Player',authorRole='System',awaitingInput=null,source=type}){return {id:uid('feed'),type,headline,body,at,author,authorRole,awaitingInput,source}}
 export function ensureFeed(space){if(!Array.isArray(space.feed))space.feed=[];return space.feed}
 export function addFeedItem(space,item){ensureFeed(space).push(feedItem(item));return space.feed.at(-1)}
-export function baseSpace({code,name,creator,org,agent,context=null,demo=false}){const now=Date.now(),space={code,originalCode:code,name,createdAt:now,updatedAt:now,demo,parties:[participant(creator,org,agent,'A',context),null],files:[],folders:[],activities:[{id:uid('act'),type:'space',text:`${creator} created the space`,at:now}],feed:[],board:{strokes:[],notes:[],diagrams:[]},messages:[{id:uid('msg'),senderId:'system',senderName:'Zion AI',role:'System',text:`Welcome to ${name}. Share this space’s invite code when you’re ready for the other team.`,at:now}]};addAgentIntro(space,space.parties[0]);addFeedItem(space,{type:'join',headline:`${creator} started ${name}`,body:org?`${org} opened the project space.`:'The project space is ready for collaborators.',at:now,author:creator,authorRole:'Human',source:'join'});return space}
+export function baseSpace({code,name,creator,org,agent,context=null,demo=false}){const now=Date.now(),space={code,originalCode:code,name,createdAt:now,updatedAt:now,demo,parties:[participant(creator,org,agent,'A',context),null],files:[],folders:[],activities:[{id:uid('act'),type:'space',text:`${creator} created the space`,at:now}],feed:[],board:{strokes:[],notes:[],diagrams:[]},messages:[{id:uid('msg'),senderId:'system',senderName:'Extra Player',role:'System',text:`Welcome to ${name}. Share this space’s invite code when you’re ready for the other team.`,at:now}]};addAgentIntro(space,space.parties[0]);addFeedItem(space,{type:'join',headline:`${creator} started ${name}`,body:org?`${org} opened the project space.`:'The project space is ready for collaborators.',at:now,author:creator,authorRole:'Human',source:'join'});return space}
 
 export function demoProjects(){const now=Date.now(),day=86400000;return [
   {id:'harbor-health',name:'Harbor Health pilot',parties:['Harbor Health','Fieldnote Research'],feed:[
